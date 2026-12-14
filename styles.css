@@ -187,6 +187,13 @@ h1 {
   background: #102c40;
 }
 
+.cta-download:disabled {
+  cursor: default;
+  opacity: 0.78;
+  transform: none;
+  box-shadow: none;
+}
+
 .install-dialog {
   width: min(460px, calc(100% - 32px));
   padding: 34px;

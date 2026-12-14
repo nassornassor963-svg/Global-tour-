@@ -29,6 +29,17 @@ const installDescription = document.querySelector("#install-description");
 const installAction = document.querySelector("#install-action");
 let deferredInstallPrompt = null;
 
+function updateInstallButtonForInstalledApp() {
+  installButton.querySelector("span:last-child").textContent = "App installed";
+  installButton.setAttribute("aria-label", "Global Tour app is installed");
+  installButton.disabled = true;
+}
+
+if (window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true) {
+  updateInstallButtonForInstalledApp();
+}
+
 window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
@@ -89,7 +100,7 @@ installDialog.addEventListener("click", (event) => {
 
 window.addEventListener("appinstalled", () => {
   deferredInstallPrompt = null;
-  installButton.querySelector("span:last-child").textContent = "App installed";
+  updateInstallButtonForInstalledApp();
 });
 
 if ("serviceWorker" in navigator) {

@@ -1,11 +1,13 @@
-const CACHE_NAME = "global-tour-v1";
+const CACHE_NAME = "global-tour-v2";
 const APP_FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./script.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
