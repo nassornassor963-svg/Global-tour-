@@ -162,6 +162,17 @@ html[data-theme="dark"] .programs {
     linear-gradient(135deg, #14221f, #15232c);
 }
 
+html[data-theme="dark"] .hero {
+  background:
+    linear-gradient(120deg, rgba(3, 10, 16, 0.94), rgba(5, 23, 31, 0.82)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=85") center 48% / cover,
+    #101b24;
+}
+
+html[data-theme="dark"] .program-card span {
+  background: #39402f;
+}
+
 .cta { color: var(--ink); }
 
 html[data-theme="dark"] .cta {

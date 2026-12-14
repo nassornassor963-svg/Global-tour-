@@ -1,4 +1,4 @@
-const CACHE_NAME = "global-tour-v4";
+const CACHE_NAME = "global-tour-v5";
 const APP_FILES = [
   "./",
   "./index.html",
