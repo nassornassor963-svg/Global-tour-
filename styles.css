@@ -77,6 +77,26 @@ button:focus-visible {
 
 .nav-links a:hover { color: var(--green); }
 
+.language-toggle {
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid rgba(18, 48, 71, 0.16);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--white);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.language-toggle:hover {
+  border-color: var(--green);
+  background: #f1f8f2;
+}
+
 .menu-toggle {
   display: none;
   width: 44px;

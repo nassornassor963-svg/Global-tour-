@@ -1,11 +1,189 @@
+const translations = {
+  en: {
+    "page.title": "Global Tour",
+    "meta.description": "Explore unforgettable destinations around the world with Global Tour.",
+    "nav.label": "Main navigation",
+    "brand.label": "Global Tour home",
+    "menu.open": "Open navigation menu",
+    "menu.close": "Close navigation menu",
+    "nav.destinations": "Destinations",
+    "nav.programs": "Programs",
+    "nav.about": "About",
+    "language.switch": "Kiswahili",
+    "language.aria": "Switch language to Kiswahili",
+    "hero.eyebrow": "The world is waiting",
+    "hero.title": "Go somewhere unforgettable.",
+    "hero.description": "Discover remarkable places, local cultures, and experiences that stay with you long after you return home.",
+    "hero.explore": "Explore destinations",
+    "install.button": "Download app",
+    "install.installed": "App installed",
+    "install.installedAria": "Global Tour app is installed",
+    "programs.title": "Sustainable Energy Youth Development & Other Initiatives",
+    "programs.energy.title": "Clean Energy Training",
+    "programs.energy.description": "Practical skills and workshops that prepare young people to build solar, wind, and other renewable energy solutions.",
+    "programs.youth.title": "Youth Innovation",
+    "programs.youth.description": "Mentorship and opportunities for young innovators to develop sustainable ideas that benefit their communities.",
+    "programs.community.title": "Community & Other Programs",
+    "programs.community.description": "Community partnerships, environmental education, and additional youth development activities for a greener future.",
+    "destinations.title": "Explore nature",
+    "destinations.forest": "Forests",
+    "destinations.forest.alt": "Sunlight filtering through a green forest",
+    "destinations.waterfall": "Waterfalls",
+    "destinations.waterfall.alt": "Water cascading down a natural waterfall",
+    "destinations.wildlife": "Wildlife Parks",
+    "destinations.wildlife.alt": "Wild deer in a natural park",
+    "about.title": "Travel farther, feel closer.",
+    "about.description": "Global Tour helps you find the places and moments that make every journey meaningful.",
+    "install.close": "Close download instructions",
+    "install.title": "Download Global Tour",
+    "install.description": "Install Global Tour for quick access from your home screen or desktop.",
+    "install.continue": "Continue",
+    "install.ios.description": "Add Global Tour to your iPhone or iPad home screen.",
+    "install.ios.step1": "Open this page in Safari.",
+    "install.ios.step2": "Tap the Share button.",
+    "install.ios.step3": "Choose \"Add to Home Screen\", then tap Add.",
+    "install.android.description": "Install Global Tour on this Android device.",
+    "install.android.step1": "Open the browser menu.",
+    "install.android.step2": "Choose \"Install app\" or \"Add to Home screen\".",
+    "install.desktop.description": "Install Global Tour on your desktop.",
+    "install.desktop.step1": "Open the browser menu.",
+    "install.desktop.step2": "Choose \"Install Global Tour...\" or \"Cast, save, and share > Install page as app\".",
+    "footer.copyright": "©",
+    "footer.brand": "Global Tour",
+  },
+  sw: {
+    "page.title": "Global Tour",
+    "meta.description": "Gundua maeneo ya kipekee na ya kukumbukwa kote duniani kupitia Global Tour.",
+    "nav.label": "Menyu kuu",
+    "brand.label": "Ukurasa wa mwanzo wa Global Tour",
+    "menu.open": "Fungua menyu ya urambazaji",
+    "menu.close": "Funga menyu ya urambazaji",
+    "nav.destinations": "Maeneo",
+    "nav.programs": "Programu",
+    "nav.about": "Kuhusu",
+    "language.switch": "English",
+    "language.aria": "Badilisha lugha iwe Kiingereza",
+    "hero.eyebrow": "Dunia inakungoja",
+    "hero.title": "Nenda sehemu isiyosahaulika.",
+    "hero.description": "Gundua maeneo ya kuvutia, tamaduni za wenyeji, na uzoefu utakaoubeba moyoni hata baada ya kurudi nyumbani.",
+    "hero.explore": "Gundua maeneo",
+    "install.button": "Pakua programu",
+    "install.installed": "Programu imesakinishwa",
+    "install.installedAria": "Programu ya Global Tour imesakinishwa",
+    "programs.title": "Maendeleo ya Vijana katika Nishati Endelevu na Miradi Mingine",
+    "programs.energy.title": "Mafunzo ya Nishati Safi",
+    "programs.energy.description": "Mafunzo ya vitendo yanayowawezesha vijana kujenga suluhisho za nishati ya jua, upepo na nishati nyingine jadidifu.",
+    "programs.youth.title": "Ubunifu wa Vijana",
+    "programs.youth.description": "Ushauri na fursa kwa wabunifu vijana kuendeleza mawazo endelevu yanayonufaisha jamii zao.",
+    "programs.community.title": "Jamii na Programu Nyingine",
+    "programs.community.description": "Ushirikiano na jamii, elimu ya mazingira na shughuli nyingine za kuwaendeleza vijana kwa mustakabali endelevu.",
+    "destinations.title": "Gundua mazingira ya asili",
+    "destinations.forest": "Misitu",
+    "destinations.forest.alt": "Mwangaza wa jua ukipenya kwenye msitu wa kijani",
+    "destinations.waterfall": "Maporomoko ya maji",
+    "destinations.waterfall.alt": "Maji yakitiririka kutoka kwenye maporomoko ya asili",
+    "destinations.wildlife": "Mbuga za wanyama",
+    "destinations.wildlife.alt": "Kulungu wa porini kwenye hifadhi ya asili",
+    "about.title": "Safiri mbali, jisikie karibu.",
+    "about.description": "Global Tour inakusaidia kugundua maeneo na nyakati zinazofanya kila safari iwe ya maana.",
+    "install.close": "Funga maelekezo ya kusakinisha",
+    "install.title": "Sakinisha Global Tour",
+    "install.description": "Sakinisha Global Tour ili uifikie haraka kutoka kwenye skrini ya mwanzo au kompyuta yako.",
+    "install.continue": "Endelea",
+    "install.ios.description": "Ongeza Global Tour kwenye skrini ya mwanzo ya iPhone au iPad yako.",
+    "install.ios.step1": "Fungua ukurasa huu kwenye Safari.",
+    "install.ios.step2": "Bonyeza kitufe cha Kushiriki (Share).",
+    "install.ios.step3": "Chagua \"Add to Home Screen\", kisha bonyeza Add.",
+    "install.android.description": "Sakinisha Global Tour kwenye kifaa hiki cha Android.",
+    "install.android.step1": "Fungua menyu ya kivinjari.",
+    "install.android.step2": "Chagua \"Install app\" au \"Add to Home screen\".",
+    "install.desktop.description": "Sakinisha Global Tour kwenye kompyuta yako.",
+    "install.desktop.step1": "Fungua menyu ya kivinjari.",
+    "install.desktop.step2": "Chagua \"Install Global Tour...\" au \"Cast, save, and share > Install page as app\".",
+    "footer.copyright": "©",
+    "footer.brand": "Global Tour",
+  },
+};
+
 const menuButton = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#primary-menu");
+const languageButton = document.querySelector("#language-toggle");
+const installButton = document.querySelector("#install-app");
+const installDialog = document.querySelector("#install-dialog");
+const installSteps = document.querySelector("#install-steps");
+const installDescription = document.querySelector("#install-description");
+const installAction = document.querySelector("#install-action");
+let currentLanguage = document.documentElement.lang === "sw" ? "sw" : "en";
+let appInstalled = false;
+let deferredInstallPrompt = null;
+
+function translate(key) {
+  return translations[currentLanguage][key];
+}
 
 function setMenuOpen(isOpen) {
   menuButton.setAttribute("aria-expanded", String(isOpen));
-  menuButton.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+  menuButton.setAttribute("aria-label", translate(isOpen ? "menu.close" : "menu.open"));
   menu.classList.toggle("is-open", isOpen);
 }
+
+function platformInstructions() {
+  const userAgent = navigator.userAgent || navigator.vendor || "";
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const isAndroid = /Android/i.test(userAgent);
+  const platform = isIOS ? "ios" : isAndroid ? "android" : "desktop";
+
+  installDescription.textContent = translate(`install.${platform}.description`);
+  installSteps.replaceChildren();
+  [1, 2, 3]
+    .map((number) => `install.${platform}.step${number}`)
+    .filter((key) => translations[currentLanguage][key])
+    .forEach((key) => {
+      const item = document.createElement("li");
+      item.textContent = translate(key);
+      installSteps.append(item);
+    });
+}
+
+function updateInstallButtonForInstalledApp() {
+  appInstalled = true;
+  installButton.querySelector("span:last-child").textContent = translate("install.installed");
+  installButton.setAttribute("aria-label", translate("install.installedAria"));
+  installButton.disabled = true;
+}
+
+function setLanguage(language) {
+  currentLanguage = language;
+  document.documentElement.lang = language;
+  document.title = translate("page.title");
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = translate(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+    element.setAttribute("content", translate(element.dataset.i18nContent));
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute("aria-label", translate(element.dataset.i18nAriaLabel));
+  });
+  document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+    element.setAttribute("alt", translate(element.dataset.i18nAlt));
+  });
+
+  languageButton.textContent = translate("language.switch");
+  languageButton.setAttribute("aria-label", translate("language.aria"));
+  languageButton.title = translate("language.aria");
+  setMenuOpen(menuButton.getAttribute("aria-expanded") === "true");
+
+  if (appInstalled) updateInstallButtonForInstalledApp();
+  if (installDialog.open) platformInstructions();
+}
+
+languageButton.addEventListener("click", () => {
+  setLanguage(currentLanguage === "en" ? "sw" : "en");
+});
 
 menuButton.addEventListener("click", () => {
   const isOpen = menuButton.getAttribute("aria-expanded") === "true";
@@ -21,19 +199,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
-
-const installButton = document.querySelector("#install-app");
-const installDialog = document.querySelector("#install-dialog");
-const installSteps = document.querySelector("#install-steps");
-const installDescription = document.querySelector("#install-description");
-const installAction = document.querySelector("#install-action");
-let deferredInstallPrompt = null;
-
-function updateInstallButtonForInstalledApp() {
-  installButton.querySelector("span:last-child").textContent = "App installed";
-  installButton.setAttribute("aria-label", "Global Tour app is installed");
-  installButton.disabled = true;
-}
+setLanguage(currentLanguage);
 
 if (window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true) {
@@ -44,43 +210,6 @@ window.addEventListener("beforeinstallprompt", (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
 });
-
-function platformInstructions() {
-  const userAgent = navigator.userAgent || navigator.vendor || "";
-  const isIOS =
-    /iPhone|iPad|iPod/i.test(userAgent) ||
-    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  const isAndroid = /Android/i.test(userAgent);
-
-  if (isIOS) {
-    installDescription.textContent = "Add Global Tour to your iPhone or iPad home screen.";
-    installSteps.replaceChildren();
-    ["Open this page in Safari.", "Tap the Share button.", "Choose \"Add to Home Screen\", then tap Add."]
-      .forEach((text) => {
-        const item = document.createElement("li");
-        item.textContent = text;
-        installSteps.append(item);
-      });
-  } else if (isAndroid) {
-    installDescription.textContent = "Install Global Tour on this Android device.";
-    installSteps.replaceChildren();
-    ["Open the browser menu.", "Choose \"Install app\" or \"Add to Home screen\"."]
-      .forEach((text) => {
-        const item = document.createElement("li");
-        item.textContent = text;
-        installSteps.append(item);
-      });
-  } else {
-    installDescription.textContent = "Install Global Tour on your desktop.";
-    installSteps.replaceChildren();
-    ["Open the browser menu.", "Choose \"Install Global Tour...\" or \"Cast, save, and share > Install page as app\"."]
-      .forEach((text) => {
-        const item = document.createElement("li");
-        item.textContent = text;
-        installSteps.append(item);
-      });
-  }
-}
 
 installButton.addEventListener("click", async () => {
   if (deferredInstallPrompt) {
