@@ -10,6 +10,10 @@ const translations = {
     "nav.programs": "Programs",
     "nav.about": "About",
     "language.label": "Choose language",
+    "theme.dark": "Dark mode",
+    "theme.light": "Light mode",
+    "theme.darkAria": "Switch to dark mode",
+    "theme.lightAria": "Switch to light mode",
     "hero.eyebrow": "The world is waiting",
     "hero.title": "Go somewhere unforgettable.",
     "hero.description": "Discover remarkable places, local cultures, and experiences that stay with you long after you return home.",
@@ -61,6 +65,10 @@ const translations = {
     "nav.programs": "Programu",
     "nav.about": "Kuhusu",
     "language.label": "Chagua lugha",
+    "theme.dark": "Mwanga hafifu",
+    "theme.light": "Mwanga wa kawaida",
+    "theme.darkAria": "Washa mwonekano wa giza",
+    "theme.lightAria": "Washa mwonekano wa mwanga",
     "hero.eyebrow": "Dunia inakungoja",
     "hero.title": "Nenda sehemu isiyosahaulika.",
     "hero.description": "Gundua maeneo ya kuvutia, tamaduni za wenyeji, na uzoefu utakaoubeba moyoni hata baada ya kurudi nyumbani.",
@@ -112,6 +120,10 @@ const translations = {
     "nav.programs": "Programmes",
     "nav.about": "À propos",
     "language.label": "Choisir la langue",
+    "theme.dark": "Mode sombre",
+    "theme.light": "Mode clair",
+    "theme.darkAria": "Activer le mode sombre",
+    "theme.lightAria": "Activer le mode clair",
     "hero.eyebrow": "Le monde vous attend",
     "hero.title": "Partez pour une aventure inoubliable.",
     "hero.description": "Découvrez des lieux remarquables, des cultures locales et des expériences qui vous accompagneront longtemps après votre retour.",
@@ -157,6 +169,10 @@ const translations = {
 const menuButton = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#primary-menu");
 const languageSelect = document.querySelector("#language-select");
+const themeButton = document.querySelector("#theme-toggle");
+const themeIcon = document.querySelector(".theme-toggle-icon");
+const themeLabel = document.querySelector("#theme-toggle-label");
+const themeColor = document.querySelector('meta[name="theme-color"]');
 const installButton = document.querySelector("#install-app");
 const installDialog = document.querySelector("#install-dialog");
 const installSteps = document.querySelector("#install-steps");
@@ -165,6 +181,7 @@ const installAction = document.querySelector("#install-action");
 let currentLanguage = ["en", "sw", "fr"].includes(document.documentElement.lang)
   ? document.documentElement.lang
   : "en";
+let currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 let appInstalled = false;
 let deferredInstallPrompt = null;
 
@@ -176,6 +193,21 @@ function setMenuOpen(isOpen) {
   menuButton.setAttribute("aria-expanded", String(isOpen));
   menuButton.setAttribute("aria-label", translate(isOpen ? "menu.close" : "menu.open"));
   menu.classList.toggle("is-open", isOpen);
+}
+
+function updateThemeButton() {
+  const isDark = currentTheme === "dark";
+  themeButton.setAttribute("aria-pressed", String(isDark));
+  themeButton.setAttribute("aria-label", translate(isDark ? "theme.lightAria" : "theme.darkAria"));
+  themeIcon.textContent = isDark ? "☀" : "☾";
+  themeLabel.textContent = translate(isDark ? "theme.light" : "theme.dark");
+}
+
+function setTheme(theme) {
+  currentTheme = theme;
+  document.documentElement.dataset.theme = theme;
+  themeColor.setAttribute("content", theme === "dark" ? "#101b24" : "#1769aa");
+  updateThemeButton();
 }
 
 function platformInstructions() {
@@ -225,6 +257,7 @@ function setLanguage(language) {
 
   languageSelect.value = language;
   setMenuOpen(menuButton.getAttribute("aria-expanded") === "true");
+  updateThemeButton();
 
   if (appInstalled) updateInstallButtonForInstalledApp();
   if (installDialog.open) platformInstructions();
@@ -232,6 +265,10 @@ function setLanguage(language) {
 
 languageSelect.addEventListener("change", () => {
   setLanguage(languageSelect.value);
+});
+
+themeButton.addEventListener("click", () => {
+  setTheme(currentTheme === "light" ? "dark" : "light");
 });
 
 menuButton.addEventListener("click", () => {
@@ -249,6 +286,7 @@ document.addEventListener("keydown", (event) => {
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
 setLanguage(currentLanguage);
+setTheme(currentTheme);
 
 if (window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true) {

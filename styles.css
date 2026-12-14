@@ -10,6 +10,16 @@
   --shadow: 0 18px 48px rgba(18, 48, 71, 0.12);
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e7eef4;
+  --muted: #b4c2cc;
+  --blue: #287db6;
+  --green: #67bd92;
+  --sky: #20313d;
+  --shadow: 0 18px 48px rgba(0, 0, 0, 0.3);
+}
+
 * { box-sizing: border-box; }
 
 html {
@@ -32,6 +42,10 @@ button:focus-visible,
 select:focus-visible {
   outline: 3px solid #f4a62a;
   outline-offset: 4px;
+}
+
+html[data-theme="dark"] body {
+  background: #101b24;
 }
 
 .site-nav {
@@ -78,6 +92,32 @@ select:focus-visible {
 
 .nav-links a:hover { color: var(--green); }
 
+.theme-toggle {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.theme-toggle:hover {
+  background: var(--sky);
+}
+
+.theme-toggle-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -101,6 +141,31 @@ select:focus-visible {
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
+}
+
+html[data-theme="dark"] .site-nav {
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  background: rgba(16, 27, 36, 0.95);
+}
+
+html[data-theme="dark"] .language-select,
+html[data-theme="dark"] .program-card,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .install-dialog {
+  border-color: rgba(255, 255, 255, 0.1);
+  background-color: #192833;
+}
+
+html[data-theme="dark"] .programs {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(103, 189, 146, 0.1), transparent 38%),
+    linear-gradient(135deg, #14221f, #15232c);
+}
+
+.cta { color: var(--ink); }
+
+html[data-theme="dark"] .cta {
+  color: #123047;
 }
 
 .menu-toggle {
