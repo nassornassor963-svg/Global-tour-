@@ -1,4 +1,4 @@
-const CACHE_NAME = "global-tour-v5";
+const CACHE_NAME = "global-tour-v6";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -8,7 +8,11 @@ const APP_FILES = [
   "./icon.svg",
   "./icon-180.png",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./climtrek-hub.jpg",
+  "./tree-planting.jpg",
+  "./youth-team.jpg",
+  "./innovation-week.jpg"
 ];
 
 self.addEventListener("install", (event) => {
