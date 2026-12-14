@@ -1,4 +1,4 @@
-const CACHE_NAME = "global-tour-v2";
+const CACHE_NAME = "global-tour-v3";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -6,6 +6,7 @@ const APP_FILES = [
   "./script.js",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png"
 ];

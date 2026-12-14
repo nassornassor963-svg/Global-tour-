@@ -47,7 +47,9 @@ window.addEventListener("beforeinstallprompt", (event) => {
 
 function platformInstructions() {
   const userAgent = navigator.userAgent || navigator.vendor || "";
-  const isIOS = /iPhone|iPad|iPod/i.test(userAgent);
+  const isIOS =
+    /iPhone|iPad|iPod/i.test(userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const isAndroid = /Android/i.test(userAgent);
 
   if (isIOS) {
