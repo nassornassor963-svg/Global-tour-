@@ -26,7 +26,12 @@
         <li><a href="#programs" data-i18n="nav.programs">Programs</a></li>
         <li><a href="#about" data-i18n="nav.about">About</a></li>
       </ul>
-      <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch language to Kiswahili" title="Switch language to Kiswahili">Kiswahili</button>
+      <label class="sr-only" for="language-select" data-i18n="language.label">Choose language</label>
+      <select class="language-select" id="language-select" aria-label="Choose language" data-i18n-aria-label="language.label">
+        <option value="en">English</option>
+        <option value="sw">Kiswahili</option>
+        <option value="fr">Français</option>
+      </select>
     </nav>
 
     <main>

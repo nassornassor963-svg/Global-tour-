@@ -9,8 +9,7 @@ const translations = {
     "nav.destinations": "Destinations",
     "nav.programs": "Programs",
     "nav.about": "About",
-    "language.switch": "Kiswahili",
-    "language.aria": "Switch language to Kiswahili",
+    "language.label": "Choose language",
     "hero.eyebrow": "The world is waiting",
     "hero.title": "Go somewhere unforgettable.",
     "hero.description": "Discover remarkable places, local cultures, and experiences that stay with you long after you return home.",
@@ -61,8 +60,7 @@ const translations = {
     "nav.destinations": "Maeneo",
     "nav.programs": "Programu",
     "nav.about": "Kuhusu",
-    "language.switch": "English",
-    "language.aria": "Badilisha lugha iwe Kiingereza",
+    "language.label": "Chagua lugha",
     "hero.eyebrow": "Dunia inakungoja",
     "hero.title": "Nenda sehemu isiyosahaulika.",
     "hero.description": "Gundua maeneo ya kuvutia, tamaduni za wenyeji, na uzoefu utakaoubeba moyoni hata baada ya kurudi nyumbani.",
@@ -103,17 +101,70 @@ const translations = {
     "footer.copyright": "©",
     "footer.brand": "Global Tour",
   },
+  fr: {
+    "page.title": "Global Tour",
+    "meta.description": "Découvrez des destinations inoubliables partout dans le monde avec Global Tour.",
+    "nav.label": "Navigation principale",
+    "brand.label": "Accueil Global Tour",
+    "menu.open": "Ouvrir le menu de navigation",
+    "menu.close": "Fermer le menu de navigation",
+    "nav.destinations": "Destinations",
+    "nav.programs": "Programmes",
+    "nav.about": "À propos",
+    "language.label": "Choisir la langue",
+    "hero.eyebrow": "Le monde vous attend",
+    "hero.title": "Partez pour une aventure inoubliable.",
+    "hero.description": "Découvrez des lieux remarquables, des cultures locales et des expériences qui vous accompagneront longtemps après votre retour.",
+    "hero.explore": "Explorer les destinations",
+    "install.button": "Télécharger l’application",
+    "install.installed": "Application installée",
+    "install.installedAria": "L’application Global Tour est installée",
+    "programs.title": "Développement des jeunes dans les énergies durables et autres initiatives",
+    "programs.energy.title": "Formation aux énergies propres",
+    "programs.energy.description": "Des compétences pratiques et des ateliers pour aider les jeunes à développer des solutions solaires, éoliennes et d’autres énergies renouvelables.",
+    "programs.youth.title": "Innovation des jeunes",
+    "programs.youth.description": "Du mentorat et des possibilités pour aider les jeunes innovateurs à développer des idées durables au service de leurs communautés.",
+    "programs.community.title": "Communauté et autres programmes",
+    "programs.community.description": "Des partenariats communautaires, l’éducation à l’environnement et d’autres activités pour soutenir les jeunes et bâtir un avenir plus vert.",
+    "destinations.title": "Explorer la nature",
+    "destinations.forest": "Forêts",
+    "destinations.forest.alt": "La lumière du soleil traverse une forêt verdoyante",
+    "destinations.waterfall": "Cascades",
+    "destinations.waterfall.alt": "L’eau dévale une cascade naturelle",
+    "destinations.wildlife": "Parcs animaliers",
+    "destinations.wildlife.alt": "Des cerfs sauvages dans un parc naturel",
+    "about.title": "Voyagez plus loin, rapprochez-vous.",
+    "about.description": "Global Tour vous aide à découvrir les lieux et les moments qui donnent du sens à chaque voyage.",
+    "install.close": "Fermer les instructions d’installation",
+    "install.title": "Télécharger Global Tour",
+    "install.description": "Installez Global Tour pour y accéder rapidement depuis votre écran d’accueil ou votre ordinateur.",
+    "install.continue": "Continuer",
+    "install.ios.description": "Ajoutez Global Tour à l’écran d’accueil de votre iPhone ou iPad.",
+    "install.ios.step1": "Ouvrez cette page dans Safari.",
+    "install.ios.step2": "Touchez le bouton Partager.",
+    "install.ios.step3": "Choisissez « Sur l’écran d’accueil », puis touchez Ajouter.",
+    "install.android.description": "Installez Global Tour sur cet appareil Android.",
+    "install.android.step1": "Ouvrez le menu du navigateur.",
+    "install.android.step2": "Choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».",
+    "install.desktop.description": "Installez Global Tour sur votre ordinateur.",
+    "install.desktop.step1": "Ouvrez le menu du navigateur.",
+    "install.desktop.step2": "Choisissez « Installer Global Tour… » ou « Cast, save, and share > Install page as app ».",
+    "footer.copyright": "©",
+    "footer.brand": "Global Tour",
+  },
 };
 
 const menuButton = document.querySelector(".menu-toggle");
 const menu = document.querySelector("#primary-menu");
-const languageButton = document.querySelector("#language-toggle");
+const languageSelect = document.querySelector("#language-select");
 const installButton = document.querySelector("#install-app");
 const installDialog = document.querySelector("#install-dialog");
 const installSteps = document.querySelector("#install-steps");
 const installDescription = document.querySelector("#install-description");
 const installAction = document.querySelector("#install-action");
-let currentLanguage = document.documentElement.lang === "sw" ? "sw" : "en";
+let currentLanguage = ["en", "sw", "fr"].includes(document.documentElement.lang)
+  ? document.documentElement.lang
+  : "en";
 let appInstalled = false;
 let deferredInstallPrompt = null;
 
@@ -172,17 +223,15 @@ function setLanguage(language) {
     element.setAttribute("alt", translate(element.dataset.i18nAlt));
   });
 
-  languageButton.textContent = translate("language.switch");
-  languageButton.setAttribute("aria-label", translate("language.aria"));
-  languageButton.title = translate("language.aria");
+  languageSelect.value = language;
   setMenuOpen(menuButton.getAttribute("aria-expanded") === "true");
 
   if (appInstalled) updateInstallButtonForInstalledApp();
   if (installDialog.open) platformInstructions();
 }
 
-languageButton.addEventListener("click", () => {
-  setLanguage(currentLanguage === "en" ? "sw" : "en");
+languageSelect.addEventListener("change", () => {
+  setLanguage(languageSelect.value);
 });
 
 menuButton.addEventListener("click", () => {

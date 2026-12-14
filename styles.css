@@ -28,7 +28,8 @@ body {
 a { color: inherit; }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+select:focus-visible {
   outline: 3px solid #f4a62a;
   outline-offset: 4px;
 }
@@ -77,24 +78,29 @@ button:focus-visible {
 
 .nav-links a:hover { color: var(--green); }
 
-.language-toggle {
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.language-select {
   min-height: 40px;
-  padding: 0 14px;
+  min-width: 118px;
+  padding: 0 12px;
   border: 1px solid rgba(18, 48, 71, 0.16);
   border-radius: 999px;
   color: var(--ink);
   background: var(--white);
   font: inherit;
   font-size: 13px;
-  font-weight: 750;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 180ms ease, border-color 180ms ease;
-}
-
-.language-toggle:hover {
-  border-color: var(--green);
-  background: #f1f8f2;
 }
 
 .menu-toggle {
