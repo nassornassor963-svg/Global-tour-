@@ -478,6 +478,15 @@ footer {
 
   .menu-toggle { display: block; }
 
+  .theme-toggle {
+    width: 40px;
+    min-width: 40px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .theme-toggle-label { display: none; }
+
   .nav-links {
     position: absolute;
     top: calc(100% + 8px);
@@ -510,6 +519,11 @@ footer {
 
   .nav-links a:hover { background: #f1f8f2; }
 
+  html[data-theme="dark"] .nav-links {
+    border-color: rgba(255, 255, 255, 0.1);
+    background: #192833;
+  }
+
   .hero {
     min-height: 540px;
     min-height: min(620px, calc(100svh - 68px));
@@ -523,6 +537,19 @@ footer {
     flex-basis: 155px;
   }
   .program-card { min-height: 0; }
+}
+
+@media (max-width: 360px) {
+  .language-select {
+    width: 96px;
+    min-width: 96px;
+    padding: 0 6px;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    min-width: 36px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

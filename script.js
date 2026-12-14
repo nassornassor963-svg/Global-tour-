@@ -181,7 +181,19 @@ const installAction = document.querySelector("#install-action");
 let currentLanguage = ["en", "sw", "fr"].includes(document.documentElement.lang)
   ? document.documentElement.lang
   : "en";
-let currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+
+function getSavedTheme() {
+  try {
+    const savedTheme = window.localStorage.getItem("global-tour-theme");
+    return savedTheme === "light" || savedTheme === "dark" ? savedTheme : null;
+  } catch (error) {
+    console.warn("Could not read the saved theme preference.", error);
+    return null;
+  }
+}
+
+let currentTheme = getSavedTheme() ||
+  (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 let appInstalled = false;
 let deferredInstallPrompt = null;
 
@@ -207,6 +219,11 @@ function setTheme(theme) {
   currentTheme = theme;
   document.documentElement.dataset.theme = theme;
   themeColor.setAttribute("content", theme === "dark" ? "#101b24" : "#1769aa");
+  try {
+    window.localStorage.setItem("global-tour-theme", theme);
+  } catch (error) {
+    console.warn("Could not save the theme preference.", error);
+  }
   updateThemeButton();
 }
 
