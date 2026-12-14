@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Explore unforgettable destinations around the world with Global Tour." />
+    <meta name="theme-color" content="#1769aa" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
     <title>Global Tour</title>
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="stylesheet" href="styles.css" />
@@ -28,7 +32,13 @@
           <p class="eyebrow">The world is waiting</p>
           <h1>Go somewhere unforgettable.</h1>
           <p>Discover remarkable places, local cultures, and experiences that stay with you long after you return home.</p>
-          <a class="cta" href="#destinations">Explore destinations</a>
+          <div class="hero-actions">
+            <a class="cta" href="#destinations">Explore destinations</a>
+            <button class="cta cta-download" id="install-app" type="button">
+              <span aria-hidden="true">&#8681;</span>
+              <span>Download app</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -69,6 +79,14 @@
         <p>Global Tour helps you find the places and moments that make every journey meaningful.</p>
       </section>
     </main>
+
+    <dialog class="install-dialog" id="install-dialog" aria-labelledby="install-title">
+      <button class="dialog-close" type="button" aria-label="Close download instructions">&times;</button>
+      <h2 id="install-title">Download Global Tour</h2>
+      <p id="install-description">Install Global Tour for quick access from your home screen or desktop.</p>
+      <ol id="install-steps"></ol>
+      <button class="dialog-action" id="install-action" type="button">Continue</button>
+    </dialog>
 
     <footer>&copy; <span id="current-year">2026</span> Global Tour</footer>
   </body>
